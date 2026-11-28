@@ -6,22 +6,45 @@ ESTIMATE_COLORS = {4: "#0072b2", 16: "#cb5012", 64: "#007a59", 256: "#875097"}
 
 def plot_prime_count(ax, numbers, counts):
     """Draw the running count, with a jump at each prime."""
-    pass
+    ax.step(numbers, counts, where="post", label="Prime count", color="black")
+    ax.set_title("Counting primes")
+    ax.set_xlabel("Number")
+    ax.set_ylabel("Primes up to this number")
 
 
 def plot_outputs(ax, values):
     """Trace the complex outputs in order and mark the origin."""
-    pass
+    real_parts = []
+    imag_parts = []
+    for w in values:
+        real_parts.append(w.real)
+        imag_parts.append(w.imag)
+
+    ax.plot(real_parts, imag_parts)
+    ax.plot(0, 0, marker="x", color="black")
+    ax.set_aspect("equal")
+    ax.set_title("Zeta outputs")
+    ax.set_xlabel("Real part of output")
+    ax.set_ylabel("Imaginary part of output")
 
 
 def plot_inputs(ax, heights):
     """Mark the inputs that send the curve through the origin."""
-    pass
+    ax.axvline(0.5, color="gray", linestyle="--")
+    for height in heights:
+        ax.plot(0.5, height, marker="o", color="black")
+
+    ax.set_title("Inputs where zeta is zero")
+    ax.set_xlabel("Real part of input")
+    ax.set_ylabel("Imaginary part of input")
 
 
 def plot_estimates(axes, numbers, counts, x, estimates):
     """Compare the staircase with one estimate per panel."""
-    pass
+    for ax, n in zip(axes, estimates):
+        plot_prime_count(ax, numbers, counts)
+        draw_estimate(ax, x, estimates[n], n)
+        ax.set_title(f"{n} zeros")
 
 
 def draw_estimate(ax, x, y, n):
